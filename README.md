@@ -42,7 +42,7 @@ This project demonstrates the power of n8n's visual workflow automation by creat
    ```
 
 2. **Configure Credentials**
-   - Set up Google Translate OAuth2 API access
+   - Set up Google Translate OAuth2 API access. The export has two Translate nodes (`Translate a language` for titles, `Translate a language1` for content) and each points at its own credential, so select a credential in both
    - Configure Gmail OAuth2 credentials
    - Update recipient email address in the Gmail node
 
@@ -70,6 +70,13 @@ This project demonstrates the power of n8n's visual workflow automation by creat
 - **Source**: NASA news release feed in the current export (set in the RSS Read node)
 - **Article Limit**: 6 articles (adjustable in Limit node)
 - **Content**: Full article text and headlines
+
+## Known Limitations
+
+- **Translated text only**: the Edit Fields node keeps just `translatedText` and `translatedContent`, so the email has no article links, dates or original English text
+- **Content is inserted as-is**: whatever the feed returns in `content` is translated and placed straight into the email body
+- **No error handling**: no node has retry or continue-on-fail set, so one failed RSS, Translate or Gmail call stops the run and no email is sent
+- **Manual start**: the export only has a manual trigger, so nothing runs on a schedule until you add one
 
 ## File Structure
 
